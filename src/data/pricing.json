@@ -1,0 +1,60 @@
+{
+  "plans": [
+    {
+      "name": "PLAN FREE",
+      "badge": "",
+      "price": "0",
+      "currency": "$",
+      "period": "mes",
+      "description": "PARA CONTADORES BÁSICOS",
+      "features": [
+        "Hasta 1 Organización",
+        "Sincronización Básica SAT",
+        "✕ Dashboards Avanzados"
+      ],
+      "cta": {
+        "text": "PLAN ACTUAL",
+        "link": "#"
+      },
+      "note": ""
+    },
+    {
+      "name": "PLAN PRO",
+      "badge": "RECOMENDADO",
+      "price": "499",
+      "currency": "$",
+      "period": "mes",
+      "description": "CRECIMIENTO Y ESCALA",
+      "features": [
+        "Hasta 5 Organizaciones",
+        "Sincronización Prioritaria",
+        "Dashboards Maestros",
+        "Soporte VIP"
+      ],
+      "id": "pro",
+      "cta": {
+        "text": "SUBIR A PRO AHORA",
+        "link": "#contact"
+      },
+      "note": ""
+    },
+    {
+      "name": "ENTERPRISE",
+      "badge": "",
+      "price": "999",
+      "currency": "$",
+      "period": "mes",
+      "description": "DESPACHOS GRANDES",
+      "features": [
+        "Organizaciones Ilimitadas",
+        "API Acces & Webhooks",
+        "Multinómina & Auditoría"
+      ],
+      "cta": {
+        "text": "CONTACTAR VENTAS",
+        "link": "#contact"
+      },
+      "note": ""
+    }
+  ]
+}

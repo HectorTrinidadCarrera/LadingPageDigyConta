@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import Badge from './Badge.astro';
+
+interface Props {
+  icon: string;
+  title: string;
+  description: string;
+  badge?: string | null;
+}
+
+const { icon, title, description, badge } = Astro.props;
+---
+
+<div class="relative group interactive-card scroll-fade-in">
+  <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-slate-50 dark:from-slate-800 dark:to-slate-900 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
+  
+  <div class="relative bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-600 hover:shadow-lg transition-all duration-200">
+    {badge && (
+      <div class="mb-4">
+        <Badge text={badge} variant="star" class="interactive-badge" />
+      </div>
+    )}
+    
+    <div class="flex items-start gap-4 mb-4">
+      <div class="flex-shrink-0 w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-all duration-200">
+        <Icon name={icon} size="md" />
+      </div>
+      <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 pt-2 transition-colors duration-200">{title}</h3>
+    </div>
+    
+    <p class="text-slate-600 dark:text-slate-300 leading-relaxed transition-colors duration-200">
+      {description}
+    </p>
+  </div>
+</div>

@@ -1,0 +1,91 @@
+---
+import FAQItem from '../ui/FAQItem.tsx';
+import FadeIn from '../motion/FadeIn.tsx';
+import { StaggerContainer, StaggerItem } from '../motion/Stagger.tsx';
+
+const faqs = [
+  {
+    question: "¿Cómo funciona la descarga automática de XML del SAT?",
+    answer: "DigyConta se conecta directamente con el portal del SAT usando tu e.firma. Una vez configurado, el sistema descarga automáticamente todos tus XML (emitidos y recibidos) cada día. No necesitas entrar al portal del SAT nunca más."
+  },
+  {
+    question: "¿Mis datos están seguros?",
+    answer: "Sí, totalmente. Usamos encriptación AES-256, la misma que usan los bancos. Tus datos están almacenados en servidores en México con certificación ISO 27001. Tu e.firma se guarda encriptada y nunca la compartimos con terceros."
+  },
+  {
+    question: "¿Cuánto tiempo toma implementar DigyConta?",
+    answer: "La implementación es muy rápida. En promedio, nuestros clientes están operando en 3-5 días. Incluye: configuración inicial (1-2 días), importación de datos históricos (1-2 días) y capacitación en línea (1 día)."
+  },
+  {
+    question: "¿Necesito conocimientos técnicos para usarlo?",
+    answer: "No, está diseñado para contadores, no para programadores. Si sabes usar Excel y navegar en internet, puedes usar DigyConta. Además, ofrecemos capacitación en video y soporte 24/7 en español."
+  },
+  {
+    question: "¿Qué pasa si tengo más de 10 empresas?",
+    answer: "El Plan Profesional incluye hasta 10 empresas. Si necesitas más, tenemos planes personalizados para despachos grandes. Contáctanos y armamos un paquete a tu medida con descuentos por volumen."
+  },
+  {
+    question: "¿Puedo exportar mis datos si decido cambiar de sistema?",
+    answer: "Sí, tus datos son tuyos. Puedes exportar toda tu información en formatos estándar (Excel, CSV, XML) en cualquier momento. No hay cargos por exportación ni penalizaciones por cancelar."
+  },
+  {
+    question: "¿Hay contratos de permanencia?",
+    answer: "No. ContabiCloud funciona con suscripción mensual sin permanencia. Puedes cancelar cuando quieras desde tu panel de usuario. Si cancelas, tienes acceso hasta el final del período ya pagado."
+  },
+  {
+    question: "¿Qué incluye el soporte 24/7?",
+    answer: "Tienes acceso a nuestro equipo de soporte en español por chat en vivo, email y teléfono. Tiempo de respuesta promedio: 5 minutos en chat, 2 horas por email. También tienes acceso a nuestra base de conocimiento con tutoriales en video."
+  }
+];
+---
+
+<section id="faq" class="py-20 lg:py-32 bg-[#F4F5FC] dark:bg-[#121A3E] transition-colors duration-200">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <FadeIn client:visible>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-4 transition-colors duration-200">
+            Preguntas Frecuentes
+          </h2>
+        </FadeIn>
+        <FadeIn client:visible delay={0.1}>
+          <p class="text-xl text-slate-600 dark:text-slate-400 transition-colors duration-200">
+            Todo lo que necesitas saber sobre DigyConta
+          </p>
+        </FadeIn>
+      </div>
+
+      <!-- FAQ Items -->
+      <StaggerContainer client:visible staggerDelay={0.1}>
+        <div class="space-y-4">
+          {faqs.map((faq, index) => (
+            <StaggerItem client:visible>
+              <FAQItem
+                client:visible
+                question={faq.question}
+                answer={faq.answer}
+              />
+            </StaggerItem>
+          ))}
+        </div>
+      </StaggerContainer>
+
+      <!-- CTA al final -->
+      <FadeIn client:visible delay={0.3}>
+        <div class="mt-12 text-center">
+          <p class="text-slate-600 dark:text-slate-400 mb-4 transition-colors duration-200">
+            ¿No encuentras tu respuesta?
+          </p>
+          <a 
+            href="#contact" 
+            class="inline-flex items-center gap-2 text-[#47D8FB] hover:brightness-110 font-semibold transition-colors duration-200"
+          >
+            Contáctanos directamente
+            <span class="material-symbols-outlined text-xl">arrow_forward</span>
+          </a>
+        </div>
+      </FadeIn>
+    </div>
+  </div>
+</section>

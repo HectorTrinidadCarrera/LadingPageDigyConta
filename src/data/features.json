@@ -1,0 +1,32 @@
+{
+  "features": [
+    {
+      "id": "descarga-xml",
+      "icon": "cloud_download",
+      "title": "Descarga de XML del SAT",
+      "description": "Conexión directa con el SAT para descargar automáticamente tus facturas XML. Sin procesos manuales, sin errores.",
+      "badge": "MÓDULO ESTRELLA"
+    },
+    {
+      "id": "cumplimiento-sat",
+      "icon": "verified",
+      "title": "Cumplimiento SAT 100%",
+      "description": "Validación automática de facturas según normativa vigente. Mantente siempre al día con las regulaciones fiscales.",
+      "badge": null
+    },
+    {
+      "id": "conciliacion",
+      "icon": "account_balance",
+      "title": "Conciliación Bancaria",
+      "description": "Conecta tus cuentas bancarias y concilia automáticamente. Ahorra horas de trabajo manual cada mes.",
+      "badge": null
+    },
+    {
+      "id": "reportes",
+      "icon": "analytics",
+      "title": "Reportes en Tiempo Real",
+      "description": "Dashboards interactivos con métricas clave de tu negocio. Toma decisiones basadas en datos actualizados.",
+      "badge": null
+    }
+  ]
+}

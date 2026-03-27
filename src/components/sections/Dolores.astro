@@ -1,0 +1,88 @@
+---
+import FadeIn from "../motion/FadeIn";
+import Icon from "../ui/Icon.astro";
+
+const dolores = [
+  {
+    icon: "download", // 📥 represents downloading
+    title: "Descargar XML uno por uno del SAT",
+    description: "Pierdes horas vitales cada mes navegando por el portal del SAT y organizando archivos.",
+    color: "from-red-500 to-rose-500",
+    bgClass: "bg-red-50 dark:bg-red-500/10",
+    iconColor: "text-red-600 dark:text-red-400"
+  },
+  {
+    icon: "account_balance", // 🔢 or bank represents conciliación
+    title: "Conciliar bancos manualmente",
+    description: "Revisiones línea por línea entre estados de cuenta y facturas, exponiéndote a errores humanos.",
+    color: "from-orange-500 to-amber-500",
+    bgClass: "bg-orange-50 dark:bg-orange-500/10",
+    iconColor: "text-orange-600 dark:text-orange-400"
+  },
+  {
+    icon: "query_stats", // 📊 represents stats/financial state
+    title: "No saber el estado financiero real",
+    description: "Tomas decisiones a ciegas porque los reportes tardan semanas en estar listos.",
+    color: "from-purple-500 to-indigo-500",
+    bgClass: "bg-purple-50 dark:bg-purple-500/10",
+    iconColor: "text-purple-600 dark:text-purple-400"
+  },
+  {
+    icon: "assignment_late", // 📋 represents compliance
+    title: "Cumplimiento fiscal tedioso",
+    description: "Estrés constante al llegar las fechas de declaración por falta de automatización.",
+    color: "from-blue-500 to-cyan-500",
+    bgClass: "bg-blue-50 dark:bg-blue-500/10",
+    iconColor: "text-blue-600 dark:text-blue-400"
+  }
+];
+---
+
+<section id="dolores" class="py-20 lg:py-32 bg-white dark:bg-[#0B1120] relative overflow-hidden transition-colors duration-200">
+  <!-- Elementos de fondo decorativos -->
+  <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none -justify-center z-0">
+    <div class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full bg-blue-100/30 dark:bg-blue-900/10 blur-3xl"></div>
+    <div class="absolute -bottom-[10%] -right-[10%] w-[40%] h-[40%] rounded-full bg-rose-100/30 dark:bg-rose-900/10 blur-3xl"></div>
+  </div>
+
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <FadeIn client:visible direction="up">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-6 tracking-tight">
+          ¿Cansado de hacer todo <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">manual</span> en tu contabilidad?
+        </h2>
+      </FadeIn>
+      <FadeIn client:visible direction="up" delay={0.1}>
+        <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+          La contabilidad tradicional te obliga a perder tiempo en tareas operativas que la <strong class="text-slate-800 dark:text-slate-200">Inteligencia Artificial</strong> puede hacer por ti en segundos.
+        </p>
+      </FadeIn>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      {dolores.map((dolor, index) => (
+        <FadeIn client:visible direction="up" delay={0.1 * (index + 1)}>
+          <div class={`relative group rounded-3xl p-8 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden`}>
+            
+            <!-- Deco gradient background -->
+            <div class={`absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity duration-300 bg-gradient-to-br ${dolor.color}`}></div>
+            
+            <div class="relative z-10 flex items-start gap-6">
+              <div class={`shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center ${dolor.bgClass} shadow-inner`}>
+                <Icon name={dolor.icon} class={`${dolor.iconColor}`} size="lg" />
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-br group-hover:from-slate-900 group-hover:to-slate-600 dark:group-hover:from-white dark:group-hover:to-slate-300 transition-colors">
+                  {dolor.title}
+                </h3>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {dolor.description}
+                </p>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
+      ))}
+    </div>
+  </div>
+</section>

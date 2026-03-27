@@ -1,0 +1,25 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#3B82F6"/>
+  
+  <!-- Decorative elements -->
+  <circle cx="100" cy="100" r="150" fill="#2563EB" opacity="0.3"/>
+  <circle cx="1100" cy="530" r="200" fill="#1D4ED8" opacity="0.3"/>
+  
+  <!-- Content -->
+  <text x="600" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="bold" fill="white" text-anchor="middle">
+    ContabiCloud
+  </text>
+  
+  <text x="600" y="350" font-family="system-ui, -apple-system, sans-serif" font-size="36" fill="#DBEAFE" text-anchor="middle">
+    Contabilidad Inteligente con IA
+  </text>
+  
+  <text x="600" y="450" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#93C5FD" text-anchor="middle">
+    Automatiza tu trabajo contable y conéctate con el SAT
+  </text>
+  
+  <!-- Checkmark icon -->
+  <rect x="520" y="120" width="160" height="160" rx="30" fill="white" opacity="0.2"/>
+  <path d="M560 200L590 230L640 170" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

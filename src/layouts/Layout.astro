@@ -1,0 +1,88 @@
+---
+import BaseHead from './BaseHead.astro';
+import SmoothScroll from '../components/motion/SmoothScroll';
+
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string;
+  image?: string;
+}
+
+const { 
+  title, 
+  description, 
+  keywords = 'contabilidad, software contable, facturación electrónica, SAT, XML, automatización contable',
+  image = '/images/og-image.jpg'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- Script para prevenir flash of wrong theme - DEBE ir antes que todo -->
+    <script is:inline>
+      const theme = (() => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      })();
+      
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+    
+    <BaseHead 
+      title={title} 
+      description={description}
+      keywords={keywords}
+      image={image}
+    />
+  </head>
+  <body class="antialiased bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <SmoothScroll client:load />
+    <slot />
+    
+    <script>
+      // Intersection Observer for scroll-triggered animations
+      // Respects prefers-reduced-motion for accessibility
+      (function () {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const SELECTOR = '.scroll-fade-in, .scroll-scale-in, .scroll-slide-left, .scroll-slide-right';
+
+        if (prefersReducedMotion) {
+          document.querySelectorAll(SELECTOR).forEach(el => el.classList.add('in-view'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: '0px 0px -100px 0px' }
+        );
+
+        // Run immediately if DOM already ready, else wait
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll(SELECTOR).forEach(el => observer.observe(el));
+          }, { once: true });
+        } else {
+          document.querySelectorAll(SELECTOR).forEach(el => observer.observe(el));
+        }
+      })();
+    </script>
+  </body>
+</html>

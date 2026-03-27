@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/common/Header.astro";
+import Hero from "../components/sections/Hero.astro";
+import SocialProof from "../components/sections/SocialProof.astro";
+import VideoDemo from "../components/sections/VideoDemo.astro";
+import Dolores from "../components/sections/Dolores.astro";
+import EstadoFinanciero from "../components/sections/EstadoFinanciero.astro";
+import Features from "../components/sections/Features.astro";
+import DiferenciaIA from "../components/sections/DiferenciaIA.astro";
+import Comparacion from "../components/sections/Comparacion.astro";
+import Pricing from "../components/sections/Pricing.astro";
+import FAQ from "../components/sections/FAQ.astro";
+import OtrosProyectos from "../components/sections/OtrosProyectos.astro";
+import Support from "../components/sections/Support.astro";
+import ContactForm from "../components/sections/ContactForm.astro";
+import Footer from "../components/common/Footer.astro";
+import WhatsAppFloat from "../components/ui/WhatsAppFloat.tsx";
+---
+
+<Layout
+  title="DigyConta | Contabilidad Inteligente con IA"
+  description="Automatiza la descarga de XML, cumplimiento SAT y conciliación bancaria sin esfuerzo. La plataforma contable para la era digital."
+>
+  <Header />
+  <main>
+    <Hero />
+    <SocialProof />
+    <VideoDemo />
+    <Dolores />
+    <EstadoFinanciero />
+    <Features />
+    <DiferenciaIA />
+    <Comparacion />
+    <Pricing />
+    <FAQ />
+    <OtrosProyectos />
+    <Support />
+    <ContactForm />
+  </main>
+  <Footer />
+
+  <!-- WhatsApp Flotante -->
+  <WhatsAppFloat client:idle phoneNumber="5215512345678" />
+</Layout>

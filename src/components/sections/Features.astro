@@ -1,0 +1,37 @@
+---
+import { FeaturesHoverGrid } from "../ui/FeaturesHoverGrid";
+import featuresData from "../../data/features.json";
+import FadeIn from "../motion/FadeIn";
+---
+
+<section
+  id="features"
+  class="py-20 lg:py-32 bg-[#F4F5FC] dark:bg-[#121A3E] transition-colors duration-200"
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <FadeIn client:visible direction="up">
+        <h2
+          class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-6 transition-colors duration-200"
+        >
+          Todo lo que necesitas para tu <span
+            class="text-blue-600 dark:text-blue-400 transition-colors duration-200"
+            >contabilidad</span
+          >
+        </h2>
+      </FadeIn>
+      <FadeIn client:visible direction="up" delay={0.1}>
+        <p
+          class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed transition-colors duration-200"
+        >
+          Herramientas profesionales diseñadas para contadores modernos.
+          Automatiza tareas repetitivas y enfócate en lo que realmente importa.
+        </p>
+      </FadeIn>
+    </div>
+
+    <!-- Features Grid -->
+    <FeaturesHoverGrid client:visible items={featuresData.features} />
+  </div>
+</section>

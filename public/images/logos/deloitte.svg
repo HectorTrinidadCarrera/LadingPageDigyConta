@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="120" height="40">
+  <rect width="120" height="40" fill="transparent" />
+  <text x="50%" y="55%" font-family="Inter, sans-serif" font-size="20" font-weight="bold" fill="#64748b" text-anchor="middle" dominant-baseline="middle">Deloitte</text>
+  <circle cx="95" cy="28" r="3" fill="#86BC25" />
+</svg>

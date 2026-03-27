@@ -1,0 +1,104 @@
+---
+import { HoverEffect } from "../ui/HoverEffect";
+import pricingData from "../../data/pricing.json";
+import FadeIn from "../motion/FadeIn";
+import { StaggerContainer, StaggerItem } from "../motion/Stagger";
+---
+
+<section
+  id="pricing"
+  class="py-20 lg:py-32 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800 transition-colors duration-200"
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <FadeIn client:visible direction="up">
+        <h2
+          class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-6 transition-colors duration-200"
+        >
+          Un precio simple y <span
+            class="text-blue-600 dark:text-blue-400 transition-colors duration-200"
+            >transparente</span
+          >
+        </h2>
+      </FadeIn>
+      <FadeIn client:visible direction="up" delay={0.1}>
+        <p
+          class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed transition-colors duration-200"
+        >
+          Sin sorpresas ni tarifas ocultas. Todo lo que necesitas en un solo
+          plan.
+        </p>
+      </FadeIn>
+    </div>
+
+    <!-- Pricing Grid with Hover Effect -->
+    <div class="max-w-7xl mx-auto">
+      <HoverEffect
+        client:visible
+        className="grid-cols-1 md:grid-cols-3 gap-8"
+        items={pricingData.plans.map((p) => ({
+          title: p.name,
+          badge: p.badge,
+          price: p.price,
+          currency: p.currency,
+          period: p.period,
+          description: p.description,
+          features: p.features,
+          ctaText: p.cta.text,
+          ctaLink: p.cta.link,
+          note: p.note,
+          id: p.id,
+        }))}
+      />
+    </div>
+
+    <!-- Trust Banner -->
+    <FadeIn client:visible direction="up" delay={0.3}>
+      <div class="mt-16 text-center">
+        <StaggerContainer client:visible staggerDelay={0.1}>
+          <div
+            class="flex flex-wrap justify-center items-center gap-8 text-slate-600"
+          >
+            <StaggerItem client:visible>
+              <div class="flex items-center gap-2">
+                <span
+                  class="material-symbols-outlined text-blue-600 dark:text-blue-400 transition-colors duration-200"
+                  >workspace_premium</span
+                >
+                <span
+                  class="text-sm font-medium text-slate-600 dark:text-slate-400 transition-colors duration-200"
+                  >Garantía de 30 días</span
+                >
+              </div>
+            </StaggerItem>
+            <StaggerItem client:visible>
+              <div class="flex items-center gap-2">
+                <span
+                  class="material-symbols-outlined text-blue-600 dark:text-blue-400 transition-colors duration-200"
+                  >credit_card</span
+                >
+                <span
+                  class="text-sm font-medium text-slate-600 dark:text-slate-400 transition-colors duration-200"
+                  >Pagos seguros</span
+                >
+              </div>
+            </StaggerItem>
+            <StaggerItem client:visible>
+              <div class="flex items-center gap-2">
+                <span
+                  class="material-symbols-outlined text-blue-600 dark:text-blue-400 transition-colors duration-200"
+                  >autorenew</span
+                >
+                <span
+                  class="text-sm font-medium text-slate-600 dark:text-slate-400 transition-colors duration-200"
+                  >Cancela en cualquier momento</span
+                >
+              </div>
+            </StaggerItem>
+          </div>
+        </StaggerContainer>
+      </div>
+    </FadeIn>
+  </div>
+</section>

@@ -1,0 +1,111 @@
+---
+import Icon from '../ui/Icon.astro';
+import FadeIn from '../motion/FadeIn';
+import { StaggerContainer, StaggerItem } from '../motion/Stagger';
+---
+
+<section id="support" class="py-20 lg:py-32 bg-white dark:bg-slate-900 transition-colors duration-200">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center mb-12">
+        <FadeIn client:visible direction="up">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#121A3E] dark:text-white mb-6 transition-colors duration-200">
+            Soporte que realmente <span class="text-[#47D8FB] transition-colors duration-200">ayuda</span>
+          </h2>
+        </FadeIn>
+        <FadeIn client:visible direction="up" delay={0.1}>
+          <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed transition-colors duration-200">
+            Nuestro equipo de expertos está disponible 24/7 para resolver cualquier duda.
+          </p>
+        </FadeIn>
+      </div>
+      
+      <!-- Rating -->
+      <FadeIn client:visible direction="up" delay={0.2}>
+        <div class="text-center mb-12">
+          <div class="flex justify-center items-center gap-1 mb-3">
+            {[...Array(5)].map(() => (
+              <Icon name="star" class="text-amber-400" size="md" filled />
+            ))}
+          </div>
+          <p class="text-slate-600 dark:text-slate-400 transition-colors duration-200">
+            <span class="font-bold text-slate-900 dark:text-slate-100 transition-colors duration-200">4.9/5</span> basado en más de 500 reseñas
+          </p>
+        </div>
+      </FadeIn>
+      
+      <!-- Support Features Grid -->
+      <StaggerContainer client:visible staggerDelay={0.1}>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- 24/7 Support -->
+          <StaggerItem client:visible>
+            <div class="text-center">
+              <div class="w-16 h-16 bg-[#47D8FB]/10 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-200">
+                <Icon name="support_agent" class="text-[#35bcdb] dark:text-[#47D8FB]" size="lg" />
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2 transition-colors duration-200">Soporte 24/7</h3>
+              <p class="text-slate-600 dark:text-slate-300 text-sm transition-colors duration-200">
+                Atención en tiempo real vía chat, email o teléfono
+              </p>
+            </div>
+          </StaggerItem>
+          
+          <!-- Documentation -->
+          <StaggerItem client:visible>
+            <div class="text-center">
+              <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-200">
+                <Icon name="menu_book" class="text-blue-600" size="lg" />
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2 transition-colors duration-200">Documentación</h3>
+              <p class="text-slate-600 dark:text-slate-300 text-sm transition-colors duration-200">
+                Guías completas y tutoriales paso a paso
+              </p>
+            </div>
+          </StaggerItem>
+          
+          <!-- Training -->
+          <StaggerItem client:visible>
+            <div class="text-center">
+              <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-200">
+                <Icon name="school" class="text-blue-600" size="lg" />
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2 transition-colors duration-200">Capacitación</h3>
+              <p class="text-slate-600 dark:text-slate-300 text-sm transition-colors duration-200">
+                Webinars y cursos para aprovechar al máximo la plataforma
+              </p>
+            </div>
+          </StaggerItem>
+        </div>
+      </StaggerContainer>
+      
+      <!-- Testimonial -->
+      <FadeIn client:visible direction="up" delay={0.3}>
+        <div class="mt-16 bg-gradient-to-br from-blue-50 to-slate-50 dark:from-slate-800 dark:to-slate-900 rounded-2xl p-8 sm:p-10 transition-colors duration-200">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="flex-shrink-0">
+              <div class="w-14 h-14 bg-blue-600 dark:bg-blue-700 rounded-full flex items-center justify-center text-white font-bold text-lg transition-colors duration-200">
+                MC
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center gap-1 mb-2">
+                {[...Array(5)].map(() => (
+                  <Icon name="star" class="text-amber-400" size="sm" filled />
+                ))}
+              </div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-4 transition-colors duration-200">
+                "El soporte técnico de DigyConta es excepcional. Siempre responden rápido y resuelven cualquier duda. 
+                La plataforma nos ha ahorrado muchísimo tiempo en la descarga de XML."
+              </p>
+              <div>
+                <p class="font-bold text-slate-900 dark:text-slate-100 transition-colors duration-200">María Carmen López</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400 transition-colors duration-200">Contadora Pública, Despacho López & Asociados</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </FadeIn>
+    </div>
+  </div>
+</section>

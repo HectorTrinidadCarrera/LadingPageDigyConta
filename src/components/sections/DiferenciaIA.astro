@@ -1,0 +1,77 @@
+---
+import FadeIn from "../motion/FadeIn";
+import Icon from "../ui/Icon.astro";
+
+const iaFeatures = [
+  {
+    icon: "psychology",
+    title: "Clasificación Inteligente",
+    description: "La IA aprende de tus movimientos pasados para clasificar facturas y gastos automáticamente con un 99% de precisión."
+  },
+  {
+    icon: "auto_awesome",
+    title: "Conciliación Mágica",
+    description: "Cruza miles de transacciones bancarias con facturas del SAT en segundos. Solo apruebas y listo."
+  },
+  {
+    icon: "notifications_active",
+    title: "Alertas Tempranas",
+    description: "Nuestro agente virtual detecta discrepancias, facturas duplicadas o riesgos fiscales antes de que se conviertan en problemas."
+  },
+  {
+    icon: "insights",
+    title: "Predicciones Financieras",
+    description: "Basado en tu flujo de efectivo histórico, la IA proyecta tus finanzas para los próximos meses."
+  }
+];
+---
+
+<section id="diferencia-ia" class="py-20 lg:py-32 bg-white dark:bg-[#0B1120] relative transition-colors duration-200">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+    
+    <div class="flex flex-col lg:flex-row gap-16 items-center">
+      <!-- Sección Título texto -->
+      <div class="w-full lg:w-5/12 text-center lg:text-left">
+        <FadeIn client:visible direction="right">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 text-sm font-semibold mb-6">
+            <Icon name="auto_awesome" size="sm" />
+            <span>Desarrollado con Inteligencia Artificial</span>
+          </div>
+        </FadeIn>
+        
+        <FadeIn client:visible direction="right" delay={0.1}>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-6">
+            La contabilidad evolucionó. <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-500">¿Tu sistema también?</span>
+          </h2>
+        </FadeIn>
+        
+        <FadeIn client:visible direction="right" delay={0.2}>
+          <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
+            Lo que a la contabilidad tradicional le toma semanas, nuestra plataforma impulsada por Inteligencia Artificial lo hace en tiempo real. Trabaja más inteligente, no más duro.
+          </p>
+        </FadeIn>
+      </div>
+
+      <!-- Cuadrícula de Cartas -->
+      <div class="w-full lg:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-6 relative">
+        <!-- Bloque de resplandor morado de fondo -->
+        <div class="absolute inset-0 bg-purple-500/10 dark:bg-purple-500/5 blur-[80px] rounded-full z-0 pointer-events-none"></div>
+
+        {iaFeatures.map((feature, i) => (
+          <FadeIn client:visible direction="up" delay={0.2 + (i * 0.1)}>
+            <div class="relative z-10 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-purple-300 dark:hover:border-purple-500/30 hover:-translate-y-2 transition-all duration-300 group">
+              <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-purple-600 transition-all duration-300">
+                <Icon name={feature.icon} class="text-purple-600 dark:text-purple-400 group-hover:text-white transition-colors" size="md" />
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">{feature.title}</h3>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
+                {feature.description}
+              </p>
+            </div>
+          </FadeIn>
+        ))}
+      </div>
+    </div>
+    
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+interface Props {
+  type?: 'text' | 'email' | 'tel' | 'number';
+  name: string;
+  label: string;
+  placeholder?: string;
+  required?: boolean;
+  class?: string;
+}
+
+const { 
+  type = 'text', 
+  name, 
+  label, 
+  placeholder = '', 
+  required = false,
+  class: className = '' 
+} = Astro.props;
+---
+
+<div class:list={['space-y-2', className]}>
+  <label for={name} class="block text-sm font-semibold text-slate-900">
+    {label}
+    {required && <span class="text-red-500">*</span>}
+  </label>
+  <input
+    type={type}
+    id={name}
+    name={name}
+    placeholder={placeholder}
+    required={required}
+    class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none text-slate-900 placeholder:text-slate-400"
+  />
+</div>

@@ -1,0 +1,329 @@
+/* 
+ * Animations following Disney's 12 Principles
+ * Optimized for web interfaces
+ */
+
+/* ================================
+   KEYFRAME DEFINITIONS
+   ================================ */
+
+/* Entrance Animations - Use ease-out (arrive fast, settle gently) */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Bounce effect with overshoot-and-settle (spring-like) */
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Slide animations for cards */
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Float animation for hero elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Pulse for attention */
+@keyframes pulse-subtle {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* ================================
+   ANIMATION UTILITY CLASSES
+   ================================ */
+
+/* Entrance Animations - 200-300ms with ease-out */
+.animate-fade-in-up {
+  animation: fade-in-up 250ms ease-out both;
+}
+
+.animate-fade-in-down {
+  animation: fade-in-down 250ms ease-out both;
+}
+
+.animate-fade-in {
+  animation: fade-in 200ms ease-out both;
+}
+
+.animate-scale-in {
+  animation: scale-in 250ms ease-out both;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 280ms cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 250ms ease-out both;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 250ms ease-out both;
+}
+
+/* Continuous animations */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+/* ================================
+   STAGGER DELAYS (max 50ms per item)
+   ================================ */
+.animate-delay-50 {
+  animation-delay: 50ms;
+}
+
+.animate-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animate-delay-150 {
+  animation-delay: 150ms;
+}
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-250 {
+  animation-delay: 250ms;
+}
+
+.animate-delay-300 {
+  animation-delay: 300ms;
+}
+
+/* ================================
+   INTERACTION STATES
+   Following physics principles
+   ================================ */
+
+/* Button physics - subtle deformation (0.95-1.05 range) */
+.interactive-button {
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.interactive-button:hover {
+  transform: translateY(-2px);
+}
+
+.interactive-button:active {
+  transform: translateY(0) scale(0.98);
+  transition: transform 100ms ease-in;
+}
+
+/* Card hover with spring-like behavior */
+.interactive-card {
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), 
+              box-shadow 200ms ease-out;
+}
+
+.interactive-card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.interactive-card:active {
+  transform: translateY(-2px) scale(1);
+}
+
+/* Badge pulse on hover */
+.interactive-badge {
+  transition: transform 150ms ease-out;
+}
+
+.interactive-badge:hover {
+  transform: scale(1.05);
+}
+
+/* Icon rotation on hover */
+.interactive-icon {
+  transition: transform 200ms ease-out;
+}
+
+.interactive-icon:hover {
+  transform: rotate(5deg) scale(1.1);
+}
+
+/* ================================
+   SCROLL-TRIGGERED ANIMATIONS
+   Using Intersection Observer
+   ================================ */
+
+.scroll-fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 250ms ease-out, transform 250ms ease-out;
+}
+
+.scroll-fade-in.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-scale-in {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 250ms ease-out, transform 250ms ease-out;
+}
+
+.scroll-scale-in.in-view {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ================================
+   REDUCED MOTION SUPPORT
+   Respect user preferences
+   ================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .animate-float,
+  .animate-pulse-subtle {
+    animation: none !important;
+  }
+}
+
+/* ================================
+   PAGE LOAD SEQUENCE
+   Orchestrated entrance
+   ================================ */
+
+.page-load-fade {
+  animation: fade-in 200ms ease-out both;
+}
+
+/* Header appears first */
+.page-load-header {
+  animation: fade-in-down 250ms ease-out both;
+}
+
+/* Hero content staggers in */
+.page-load-hero-badge {
+  animation: scale-in 250ms ease-out both;
+  animation-delay: 100ms;
+}
+
+.page-load-hero-title {
+  animation: fade-in-up 250ms ease-out both;
+  animation-delay: 150ms;
+}
+
+.page-load-hero-subtitle {
+  animation: fade-in-up 250ms ease-out both;
+  animation-delay: 200ms;
+}
+
+.page-load-hero-cta {
+  animation: fade-in-up 250ms ease-out both;
+  animation-delay: 250ms;
+}
+
+.page-load-hero-image {
+  animation: scale-in 280ms ease-out both;
+  animation-delay: 300ms;
+}

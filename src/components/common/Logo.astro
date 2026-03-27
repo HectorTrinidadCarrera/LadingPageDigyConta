@@ -1,0 +1,28 @@
+---
+interface Props {
+  class?: string;
+  size?: "sm" | "md" | "lg";
+  light?: boolean;
+}
+
+const { class: className = "", size = "md", light = false } = Astro.props;
+---
+
+<a href="/" class:list={["flex items-center gap-2 group", className]}>
+  <img
+    src="/images/unnamed_para modo_1.png"
+    alt="DigyConta Logo"
+    class:list={[
+      "h-auto object-contain transition-all duration-300 group-hover:scale-105",
+      size === "sm" ? "w-10 sm:w-12" : size === "md" ? "w-14 sm:w-16 lg:w-20" : "w-20 sm:w-28",
+    ]}
+  />
+  <span
+    class:list={[
+      "font-extrabold tracking-tight transition-colors duration-300 whitespace-nowrap",
+      size === "sm" ? "text-lg sm:text-xl" : size === "md" ? "text-xl sm:text-2xl lg:text-3xl" : "text-3xl sm:text-6xl lg:text-8xl",
+    ]}
+  >
+    <span class="text-[#29ABE2]">Digy</span><span class="text-[#8BE593]">Conta</span>
+  </span>
+</a>

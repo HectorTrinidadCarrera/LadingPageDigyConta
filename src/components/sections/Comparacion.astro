@@ -1,0 +1,102 @@
+---
+import FadeIn from "../motion/FadeIn";
+import Icon from "../ui/Icon.astro";
+import Button from "../common/Button.astro";
+
+const comparisonData = [
+  { feature: "Descarga XML SAT", others: { text: "Manual", ok: false }, self: { text: "Automática", ok: true } },
+  { feature: "Conexión con bancos", others: { text: "No", ok: false }, self: { text: "Sí", ok: true } },
+  { feature: "IA integrada", others: { text: "No", ok: false }, self: { text: "Sí", ok: true } },
+  { feature: "Conciliación bancaria", others: { text: "Manual", ok: false }, self: { text: "Con IA", ok: true } },
+  { feature: "Estado financiero", others: { text: "Manual", ok: false }, self: { text: "Automático", ok: true } },
+  { feature: "Soporte en español", others: { text: "Local", ok: true }, self: { text: "Local 24/7", ok: true } }
+];
+---
+
+<section id="comparacion" class="py-20 lg:py-32 bg-[#F4F5FC] dark:bg-[#121A3E] transition-colors duration-200">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <FadeIn client:visible direction="up">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-6">
+          ¿Por qué elegirnos <span class="text-blue-600 dark:text-blue-400">sobre otras opciones</span>?
+        </h2>
+      </FadeIn>
+      <FadeIn client:visible direction="up" delay={0.1}>
+        <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
+          Otros sistemas te hacen trabajar igual que antes. Nosotros usamos Inteligencia Artificial para que dediques tiempo a <strong class="text-slate-900 dark:text-white">crecer tu negocio</strong>, no a tareas repetitivas.
+        </p>
+      </FadeIn>
+    </div>
+
+    <FadeIn client:visible direction="up" delay={0.2}>
+      <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+        <!-- Table Header -->
+        <div class="grid grid-cols-1 md:grid-cols-3 border-b border-slate-200 dark:border-slate-800">
+          <div class="p-6 hidden md:block"></div>
+          
+          <div class="p-6 text-center border-b md:border-b-0 md:border-x border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30">
+            <h3 class="text-xl font-bold text-slate-600 dark:text-slate-400">Otros Sistemas</h3>
+          </div>
+          
+          <div class="p-6 text-center bg-blue-50/50 dark:bg-blue-900/10 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-cyan-400"></div>
+            <h3 class="text-xl font-bold text-blue-600 dark:text-blue-400 flex items-center justify-center gap-2">
+              <Icon name="verified" size="sm" class="mb-0.5" /> DigyConta
+            </h3>
+          </div>
+        </div>
+        
+        <!-- Table Body -->
+        <div class="divide-y divide-slate-100 dark:divide-slate-800/50">
+          {comparisonData.map((row, i) => (
+            <div class={`grid grid-cols-1 md:grid-cols-3 hover:bg-slate-50 dark:hover:bg-slate-800/20 transition-colors ${i % 2 === 0 ? "bg-transparent" : "bg-slate-50/30 dark:bg-slate-800/10"}`}>
+              <!-- Feature -->
+              <div class="p-4 md:p-6 flex items-center font-medium text-slate-800 dark:text-slate-200 text-center md:text-left justify-center md:justify-start">
+                <span class="md:hidden block text-xs uppercase tracking-wider text-slate-400 mr-2 font-bold">Característica:</span>
+                {row.feature}
+              </div>
+              
+              <!-- Others -->
+              <div class="p-4 md:p-6 flex flex-col items-center justify-center border-t md:border-t-0 md:border-x border-slate-100 dark:border-slate-800/50 bg-slate-50/30 dark:bg-slate-800/10">
+                <span class="md:hidden block text-xs uppercase tracking-wider text-slate-400 mb-2 font-bold">Otros Sistemas</span>
+                <div class="flex items-center gap-2">
+                  <Icon 
+                    name={row.others.ok ? "check_circle" : "cancel"} 
+                    class={row.others.ok ? "text-green-500" : "text-slate-300 dark:text-slate-600"} 
+                    filled 
+                  />
+                  <span class={`font-medium ${row.others.ok ? "text-slate-700 dark:text-slate-300" : "text-slate-500 dark:text-slate-500"}`}>{row.others.text}</span>
+                </div>
+              </div>
+              
+              <!-- Self -->
+              <div class="p-4 md:p-6 flex flex-col items-center justify-center border-t md:border-t-0 bg-blue-50/20 dark:bg-blue-900/5 relative overflow-hidden group">
+                <!-- Highlight effect on hover -->
+                <div class="absolute inset-0 bg-blue-50 dark:bg-blue-900/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <span class="md:hidden block text-xs uppercase tracking-wider text-blue-400 mb-2 font-bold">Nuestra Solución</span>
+                <div class="flex items-center gap-2 relative z-10">
+                  <Icon 
+                    name={row.self.ok ? "check_circle" : "cancel"} 
+                    class={row.self.ok ? "text-blue-500 drop-shadow-sm" : "text-red-500"} 
+                    filled 
+                  />
+                  <span class={`font-bold ${row.self.ok ? "text-blue-700 dark:text-blue-300" : "text-slate-600"}`}>{row.self.text}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </FadeIn>
+
+    <div class="mt-16 text-center">
+      <FadeIn client:visible direction="up" delay={0.4}>
+         <Button href="#contact" variant="primary" size="lg" class="shadow-xl shadow-blue-500/25">
+           Cámbiate a DigyConta hoy
+         </Button>
+      </FadeIn>
+    </div>
+
+  </div>
+</section>

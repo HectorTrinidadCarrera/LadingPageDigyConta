@@ -1,0 +1,59 @@
+{
+  "logos": [
+    {
+      "name": "Gateway",
+      "image": "/images/Empresas/gateway.svg",
+      "alt": "Gateway"
+    },
+    {
+      "name": "Eculine",
+      "image": "/images/Empresas/eculine.svg",
+      "alt": "Eculine"
+    },
+    {
+      "name": "Integrace",
+      "image": "/images/Empresas/integrace.svg",
+      "alt": "Integrace"
+    },
+    {
+      "name": "Adamantine",
+      "image": "/images/Empresas/Adamantine.svg",
+      "alt": "Adamantine"
+    },
+    {
+      "name": "Banco Azteca",
+      "image": "/images/Empresas/banco-azteca-vector-logo.svg",
+      "alt": "Banco Azteca"
+    },
+    {
+      "name": "TV Azteca",
+      "image": "/images/Empresas/Logotipo_de_TV_Azteca.svg",
+      "alt": "TV Azteca"
+    },
+    {
+      "name": "Mattel",
+      "image": "/images/Empresas/Mattel_logo.svg",
+      "alt": "Mattel"
+    },
+    {
+      "name": "Chancho",
+      "image": "/images/Empresas/chancho.svg",
+      "alt": "Chancho"
+    },
+    {
+      "name": "Camina Ti",
+      "image": "/images/Empresas/caminaati.svg",
+      "alt": "Camina Ti"
+    },
+    {
+      "name": "Deloitte",
+      "image": "/images/logos/deloitte.svg",
+      "alt": "Deloitte"
+    }
+  ],
+  "stats": {
+    "users": "5,000+",
+    "companies": "15,000+",
+    "xmlProcessed": "10M+"
+  }
+}

@@ -1,0 +1,35 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  filled?: boolean;
+}
+
+const { 
+  name, 
+  class: className = '', 
+  size = 'md',
+  filled = false 
+} = Astro.props;
+
+const sizeClasses = {
+  sm: 'text-lg',
+  md: 'text-2xl',
+  lg: 'text-4xl',
+  xl: 'text-5xl'
+};
+
+const fillClass = filled ? 'material-symbols-outlined-filled' : '';
+---
+
+<span 
+  class:list={[
+    'material-symbols-outlined',
+    fillClass,
+    sizeClasses[size],
+    className
+  ]}
+>
+  {name}
+</span>

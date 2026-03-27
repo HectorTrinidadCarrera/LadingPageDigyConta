@@ -1,0 +1,95 @@
+---
+import HeroContent from "../motion/HeroContent";
+import PageLoad from "../motion/PageLoad";
+import HeroSpotlight from "../ui/HeroSpotlight";
+import { CometCard } from "../ui/CometCard";
+---
+
+<section class="relative w-full pt-24 pb-20 lg:pt-32 lg:pb-32 overflow-hidden bg-[#F4F5FC] dark:bg-[#121A3E] transition-colors duration-300">
+  <!-- Optimized Background Layers for Mobile Performance -->
+  <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-[#F4F5FC] via-white to-[#F4F5FC] dark:opacity-0 transition-opacity duration-500 -z-10"></div>
+  <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-[#121A3E] via-[#1a2554] to-[#121A3E] opacity-0 dark:opacity-100 transition-opacity duration-500 -z-10"></div>
+
+  <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+      <!-- Left Column: Content -->
+      <HeroContent
+        client:load
+        badgeText="Nuevo: Integración con bancos"
+        badgeVariant="primary"
+      />
+
+      <!-- Right Column: Dashboard Image with scale-in entrance -->
+      <PageLoad client:load delay={0} direction="scale">
+        <div class="relative lg:pl-8 flex justify-center lg:block">
+          <div class="relative z-10 w-full max-w-md sm:max-w-xl lg:max-w-none">
+            <!-- Main mockup container with perspective -->
+            <div class="relative group/mockup" style="perspective: 2000px;">
+              <!-- Macbook Mockup - Mode Switching -->
+              <div class="relative z-10 transition-transform duration-700 group-hover/mockup:scale-[1.1] group-hover/mockup:translate-x-4">
+                <CometCard client:load rotateDepth={10} translateDepth={15} showShadow={false} showGlare={false}>
+                  <div class="relative">
+                    <!-- Light Mode Macbook -->
+                    <img
+                      src="/images/Macbook-Air-localhost_nuevo_blanco.webp"
+                      alt="Vista del dashboard en Macbook"
+                      width="1200"
+                      height="750"
+                      fetchpriority="high"
+                      loading="eager"
+                      class="w-full h-auto drop-shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:hidden"
+                    />
+                    <!-- Dark Mode Macbook -->
+                    <img
+                      src="/images/Macbook-Air-localhost_nuevoxd.webp"
+                      alt="Vista del dashboard en Macbook"
+                      width="1200"
+                      height="750"
+                      fetchpriority="high"
+                      loading="eager"
+                      class="hidden dark:block w-full h-auto drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+                    />
+
+                  </div>
+                </CometCard>
+              </div>
+
+              <!-- Simpler reflection -->
+              <div class="absolute -bottom-10 left-1/4 w-3/4 h-24 bg-blue-500/5 blur-[60px] -z-10"></div>
+
+              <!-- iPhone Mockup - Mode Switching -->
+              <div
+                class="absolute -bottom-8 right-2 sm:right-auto sm:left-0 sm:translate-x-0 sm:-bottom-12 sm:-left-8 md:-bottom-24 md:-left-20 w-[35%] sm:w-[32%] z-30 transition-all duration-500 ease-out group-hover/mockup:translate-x-4 group-hover/mockup:scale-110"
+              >
+                <CometCard client:load rotateDepth={15} translateDepth={25} showShadow={false} showGlare={false}>
+                  <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl">
+                    <!-- Light Mode iPhone -->
+                    <img
+                      src="/images/iPhone-14_blanco.webp"
+                      alt="Vista móvil en iPhone"
+                      width="390"
+                      height="844"
+                      class="w-full h-auto dark:hidden"
+                    />
+                    <!-- Dark Mode iPhone -->
+                    <img
+                      src="/images/iPhone-14-Plus-localhost.webp"
+                      alt="Vista móvil en iPhone"
+                      width="390"
+                      height="844"
+                      class="hidden dark:block w-full h-auto"
+                    />
+                  </div>
+                </CometCard>
+              </div>
+
+
+            </div>
+          </div>
+
+
+        </div>
+      </PageLoad>
+    </div>
+  </div>
+</section>

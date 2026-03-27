@@ -1,0 +1,86 @@
+---
+import FadeIn from "../motion/FadeIn";
+import Icon from "../ui/Icon.astro";
+import Button from "../common/Button.astro";
+
+const proyectos = [
+  {
+    icon: "monitoring",
+    title: "CRM Digyto",
+    description: "Gestiona clientes, métricas y ventas en un solo lugar con nuestra plataforma inteligente.",
+    link: "#crm",
+    color: "group-hover:text-amber-500",
+    bg: "group-hover:bg-amber-500/10",
+    border: "group-hover:border-amber-500/30"
+  },
+  {
+    icon: "support_agent",
+    title: "Contact Center Cloud",
+    description: "Atención al cliente omnicanal para mantener a tus usuarios felices y conectados.",
+    link: "#contact-center",
+    color: "group-hover:text-blue-500",
+    bg: "group-hover:bg-blue-500/10",
+    border: "group-hover:border-blue-500/30"
+  },
+  {
+    icon: "smart_toy",
+    title: "DigyBot",
+    description: "Chatbot con IA entrenado para resolver dudas, automatizar peticiones y dar soporte 24/7.",
+    link: "#digybot",
+    color: "group-hover:text-emerald-500",
+    bg: "group-hover:bg-emerald-500/10",
+    border: "group-hover:border-emerald-500/30"
+  }
+];
+---
+
+<section id="otros-proyectos" class="py-20 lg:py-32 bg-slate-50 dark:bg-[#080d1a] relative border-t border-slate-200 dark:border-slate-800 transition-colors duration-200">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <FadeIn client:visible direction="up">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-semibold mb-6">
+          <Icon name="apps" size="sm" />
+          <span>Ecosistema Digyto</span>
+        </div>
+      </FadeIn>
+      <FadeIn client:visible direction="up" delay={0.1}>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-6">
+          Más soluciones <span class="text-blue-600 dark:text-blue-400">para tu negocio</span>
+        </h2>
+      </FadeIn>
+      <FadeIn client:visible direction="up" delay={0.2}>
+        <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
+          Además de transformar tu contabilidad, en Digyto contamos con un ecosistema de productos diseñados para escalar tus ventas y mejorar tu atención al cliente.
+        </p>
+      </FadeIn>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+      {proyectos.map((proyecto, i) => (
+        <FadeIn client:visible direction="up" delay={0.2 + (i * 0.1)}>
+          <a href={proyecto.link} class={`block relative z-10 bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group ${proyecto.border} overflow-hidden`}>
+             <!-- Decorative background hover blur -->
+             <div class={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${proyecto.bg} bg-opacity-5 rounded-3xl z-0 pointer-events-none`}></div>
+             
+             <div class="relative z-10 flex flex-col h-full">
+               <div class={`w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-6 transition-colors duration-300 ${proyecto.bg}`}>
+                 <Icon name={proyecto.icon} class={`text-slate-600 dark:text-slate-400 transition-colors duration-300 ${proyecto.color}`} size="lg" />
+               </div>
+               
+               <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">{proyecto.title}</h3>
+               <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm flex-grow">
+                 {proyecto.description}
+               </p>
+               
+               <div class="mt-6 flex items-center font-semibold text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                 Conoce más <Icon name="arrow_forward" size="sm" class="ml-1 group-hover:translate-x-1 transition-transform" />
+               </div>
+             </div>
+          </a>
+        </FadeIn>
+      ))}
+    </div>
+    
+  </div>
+</section>

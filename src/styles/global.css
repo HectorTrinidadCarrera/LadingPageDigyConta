@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@import './animations.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Colores oficiales de marca */
+  --color-digy-blue: #29ABE2;
+  --color-bot-green: #8BE593;
+  
+  /* Colores funcionales */
+  --color-primary: var(--color-digy-blue);
+  --color-primary-dark: #35bcdb; /* Versión más oscura para hovers */
+  --color-primary-light: #e0f8ff;
+  
+  /* Textos */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-text-muted: #94a3b8;
+  
+  /* Fondos del sistema */
+  --color-bg-primary: #F4F5FC; /* Light Background oficial */
+  --color-bg-secondary: #ffffff;
+  --color-bg-dark: #121A3E;    /* Dark Background oficial */
+  
+  /* Otros */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  
+  /* Sombras */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  
+  /* Radios */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+  
+  /* Espaciado */
+  --spacing-section: 5rem;
+  --spacing-section-sm: 3rem;
+  
+  /* Tipografía */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  /* No scroll-behavior aquí: Lenis maneja el scroll suave globalmente */
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Desactiva transiciones temporalmente para cambios de tema rápidos y sin lag */
+.disable-transitions,
+.disable-transitions * {
+  transition: none !important;
+}
+
+/* Material Icons: reduce FOUT ocultando el placeholder mientras carga */
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  /* Evita cambio de layout cuando la fuente no está disponible */
+  font-display: block;
+  vertical-align: middle;
+}

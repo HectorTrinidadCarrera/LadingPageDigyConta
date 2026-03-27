@@ -1,0 +1,19 @@
+{
+  "site": {
+    "name": "DigyConta",
+    "tagline": "Contabilidad Inteligente con IA",
+    "url": "https://digyconta.com",
+    "description": "Automatiza la descarga de XML, cumplimiento SAT y conciliación bancaria sin esfuerzo. La plataforma contable para la era digital."
+  },
+  "contact": {
+    "email": "contacto@digyconta.com",
+    "phone": "+52 55 1234 5678",
+    "whatsapp": "+52 55 1234 5678"
+  },
+  "social": {
+    "facebook": "#",
+    "twitter": "#",
+    "linkedin": "#",
+    "instagram": "#"
+  }
+}

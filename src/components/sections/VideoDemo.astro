@@ -1,0 +1,140 @@
+---
+import FadeIn from '../motion/FadeIn.tsx';
+import Icon from '../ui/Icon.astro';
+import { Button as MovingBorderButton } from '../ui/moving-border';
+---
+
+<section id="demo" class="py-20 lg:py-32 bg-[#F4F5FC] dark:bg-[#121A3E] transition-colors duration-200 overflow-hidden">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-12">
+        <FadeIn client:visible>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#121A3E] dark:text-white mb-4 transition-colors duration-200">
+            Mira <span style="color: #29ABE2;">Digy</span><span style="color: #8BE593;">Conta</span> en acción
+          </h2>
+        </FadeIn>
+        <FadeIn client:visible delay={0.1}>
+          <p class="text-xl text-slate-600 dark:text-slate-400 transition-colors duration-200">
+            Descubre cómo automatizar tu contabilidad en menos de 2 minutos
+          </p>
+        </FadeIn>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Video Container -->
+        <FadeIn client:visible direction="left">
+          <div class="relative aspect-video rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-[#121A3E] to-[#1a2554] dark:from-[#121A3E] dark:to-[#0a0f26] transition-colors duration-200">
+            <!-- Placeholder con Play Button (reemplazar con video real) -->
+            <div class="absolute inset-0 flex items-center justify-center bg-slate-900/30 backdrop-blur-sm group cursor-pointer hover:bg-slate-900/40 transition-all duration-300">
+              <!-- Thumbnail/Preview Image -->
+              <div class="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-blue-800/20">
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <!-- Grid pattern para simular dashboard -->
+                  <div class="grid grid-cols-3 gap-4 w-4/5 h-4/5 opacity-30">
+                    <div class="bg-white/20 rounded-xl"></div>
+                    <div class="bg-white/20 rounded-lg"></div>
+                    <div class="bg-white/20 rounded-lg"></div>
+                    <div class="bg-white/20 rounded-xl col-span-2 row-span-2"></div>
+                    <div class="bg-white/20 rounded-xl"></div>
+                    <div class="bg-white/20 rounded-xl"></div>
+                    <div class="bg-white/20 rounded-xl"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Play Button -->
+              <div class="relative z-10">
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-[#47D8FB] transition-all duration-300">
+                  <Icon name="play_arrow" class="text-[#121A3E] ml-1" size="xl" />
+                </div>
+              </div>
+
+              <!-- Duration badge -->
+              <div class="absolute bottom-4 right-4 bg-slate-900/80 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm font-semibold">
+                1:47
+              </div>
+            </div>
+
+            <!-- Comentar esto e insertar tu video real -->
+            <!-- 
+            <iframe 
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/TU_VIDEO_ID" 
+              title="ContabiCloud Demo"
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen
+            ></iframe>
+            -->
+          </div>
+        </FadeIn>
+
+        <!-- Features List -->
+        <FadeIn client:visible direction="right">
+          <div class="space-y-6">
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-slate-100 transition-colors duration-200">
+              En este video verás:
+            </h3>
+            
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl hover:shadow-md transition-all duration-200 group">
+                <div class="flex-shrink-0 w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                  <Icon name="download" class="text-blue-600 dark:text-blue-400" size="md" />
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900 dark:text-slate-100 mb-1 transition-colors duration-200">Descarga automática de XML</h4>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 transition-colors duration-200">Conecta tu e.firma y olvídate de descargar manualmente</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-800 rounded-xl hover:shadow-md transition-all duration-200 group">
+                <div class="flex-shrink-0 w-10 h-10 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                  <Icon name="verified" class="text-green-600 dark:text-green-400" size="md" />
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900 dark:text-slate-100 mb-1 transition-colors duration-200">Validación SAT en tiempo real</h4>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 transition-colors duration-200">Detecta facturas canceladas o con errores al instante</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-800 rounded-xl hover:shadow-md transition-all duration-200 group">
+                <div class="flex-shrink-0 w-10 h-10 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                  <Icon name="account_balance" class="text-purple-600 dark:text-purple-400" size="md" />
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900 dark:text-slate-100 mb-1 transition-colors duration-200">Conciliación bancaria automática</h4>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 transition-colors duration-200">Cruza tus movimientos con facturas en un click</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-800 rounded-xl hover:shadow-md transition-all duration-200 group">
+                <div class="flex-shrink-0 w-10 h-10 bg-orange-100 dark:bg-orange-900 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                  <Icon name="analytics" class="text-orange-600 dark:text-orange-400" size="md" />
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900 dark:text-slate-100 mb-1 transition-colors duration-200">Dashboard con métricas clave</h4>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 transition-colors duration-200">Visualiza el estado de tu contabilidad en segundos</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="pt-4">
+              <MovingBorderButton 
+                client:load
+                as="a"
+                href="#contact" 
+                borderRadius="9999px"
+                className="flex items-center gap-2 px-8 py-3 text-base font-semibold"
+              >
+                Solicitar mi demo personalizada
+                <Icon name="arrow_forward" class="ml-1" size="sm" />
+              </MovingBorderButton>
+            </div>
+          </div>
+        </FadeIn>
+      </div>
+    </div>
+  </div>
+</section>

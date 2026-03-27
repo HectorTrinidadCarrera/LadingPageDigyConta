@@ -1,0 +1,134 @@
+---
+import Input from "../ui/Input";
+import Button from "../common/Button";
+import Icon from "../ui/Icon.astro";
+import FadeIn from "../motion/FadeIn";
+import { StaggerContainer, StaggerItem } from "../motion/Stagger";
+import BackgroundBeams from "../ui/BackgroundBeams";
+import { Button as MovingBorderButton } from "../ui/moving-border";
+---
+
+<section
+  id="contact"
+  class="relative py-20 lg:py-32 bg-[#121A3E] text-white transition-colors duration-200 overflow-hidden"
+>
+  <BackgroundBeams client:visible />
+
+  <div class="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Left Column: Info -->
+        <div class="space-y-6">
+          <FadeIn client:visible direction="right">
+            <h2
+              class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight"
+            >
+              Comienza a automatizar tu contabilidad hoy
+            </h2>
+          </FadeIn>
+          <FadeIn client:visible direction="right" delay={0.1}>
+            <p class="text-xl text-[#47D8FB]/80 leading-relaxed">
+              Solicita una demo gratuita y descubre cómo DigyConta puede
+              transformar tu trabajo.
+            </p>
+          </FadeIn>
+
+          <!-- Benefits List -->
+          <StaggerContainer client:visible staggerDelay={0.1}>
+            <div class="space-y-4 pt-4">
+              <StaggerItem client:visible>
+                <div class="flex items-center gap-3">
+                  <Icon
+                    name="check_circle"
+                    class="text-[#47D8FB] flex-shrink-0"
+                    size="md"
+                  />
+                  <span class="text-white/90"
+                    >Demo personalizada de 30 minutos</span
+                  >
+                </div>
+              </StaggerItem>
+              <StaggerItem client:visible>
+                <div class="flex items-center gap-3">
+                  <Icon
+                    name="check_circle"
+                    class="text-[#47D8FB] flex-shrink-0"
+                    size="md"
+                  />
+                  <span class="text-white/90"
+                    >Sin compromiso ni tarjeta de crédito</span
+                  >
+                </div>
+              </StaggerItem>
+              <StaggerItem client:visible>
+                <div class="flex items-center gap-3">
+                  <Icon
+                    name="check_circle"
+                    class="text-[#47D8FB] flex-shrink-0"
+                    size="md"
+                  />
+                  <span class="text-white/90"
+                    >Respuesta en menos de 24 horas</span
+                  >
+                </div>
+              </StaggerItem>
+            </div>
+          </StaggerContainer>
+        </div>
+
+        <!-- Right Column: Form -->
+        <FadeIn client:visible direction="left" delay={0.2}>
+          <div
+            class="bg-white dark:bg-[#1a2554] rounded-3xl p-8 shadow-2xl transition-colors duration-200 border border-white/5"
+          >
+            <h3
+              class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-6 transition-colors duration-200"
+            >
+              Solicitar Demo
+            </h3>
+
+            <form action="/gracias" method="POST" class="flex flex-col gap-6">
+              <Input
+                client:visible
+                type="text"
+                name="nombre"
+                label="Nombre completo"
+                placeholder="Ej: Juan Pérez"
+                required
+              />
+
+              <Input
+                client:visible
+                type="tel"
+                name="telefono"
+                label="Teléfono / WhatsApp"
+                placeholder="Ej: +52 55 1234 5678"
+                required
+              />
+
+              <MovingBorderButton
+                client:load
+                type="submit"
+                borderRadius="9999px"
+                className="w-full py-4 text-lg font-bold"
+              >
+                Solicitar Demo Gratuita
+              </MovingBorderButton>
+
+              <p
+                class="text-xs text-slate-500 dark:text-slate-400 text-center transition-colors duration-200"
+              >
+                Al enviar este formulario, aceptas nuestra
+                <a
+                  href="#"
+                  class="text-blue-600 dark:text-blue-400 hover:underline transition-colors duration-200"
+                  >Política de Privacidad</a
+                >
+              </p>
+            </form>
+          </div>
+        </FadeIn>
+      </div>
+    </div>
+  </div>
+</section>

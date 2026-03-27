@@ -1,0 +1,14 @@
+---
+import socialProofData from "../../data/social-proof.json";
+import SocialProofContent from "../motion/SocialProofContent";
+---
+
+<section
+  class="py-12 bg-[#F4F5FC] dark:bg-[#121A3E] border-y border-slate-200 dark:border-white/5 transition-colors duration-200"
+>
+  <SocialProofContent
+    client:load
+    stats={socialProofData.stats}
+    logos={socialProofData.logos}
+  />
+</section>
