@@ -3,6 +3,8 @@ import HeroContent from "../motion/HeroContent";
 import PageLoad from "../motion/PageLoad";
 import HeroSpotlight from "../ui/HeroSpotlight";
 import { CometCard } from "../ui/CometCard";
+import BackgroundBeams from "../ui/BackgroundBeams";
+import ScrollParallax from "../motion/ScrollParallax";
 ---
 
 <section class="relative w-full pt-24 pb-20 lg:pt-32 lg:pb-32 overflow-hidden bg-[#F4F5FC] dark:bg-[#121A3E] transition-colors duration-300">
@@ -10,18 +12,26 @@ import { CometCard } from "../ui/CometCard";
   <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-[#F4F5FC] via-white to-[#F4F5FC] dark:opacity-0 transition-opacity duration-500 -z-10"></div>
   <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-[#121A3E] via-[#1a2554] to-[#121A3E] opacity-0 dark:opacity-100 transition-opacity duration-500 -z-10"></div>
 
-  <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- Beams effect from Contact section -->
+  <div class="absolute inset-0 w-full h-full z-0 opacity-100 dark:opacity-80 transition-opacity duration-500">
+    <BackgroundBeams client:load />
+  </div>
+  
+  <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
       <!-- Left Column: Content -->
-      <HeroContent
-        client:load
-        badgeText="Nuevo: Integración con bancos"
-        badgeVariant="primary"
-      />
+      <ScrollParallax client:load offset={-20}>
+        <HeroContent
+          client:load
+          badgeText="Nuevo: Integración con bancos"
+          badgeVariant="primary"
+        />
+      </ScrollParallax>
 
       <!-- Right Column: Dashboard Image with scale-in entrance -->
       <PageLoad client:load delay={0} direction="scale">
-        <div class="relative lg:pl-8 flex justify-center lg:block">
+        <ScrollParallax client:load offset={40}>
+          <div class="relative lg:pl-8 flex justify-center lg:block">
           <div class="relative z-10 w-full max-w-md sm:max-w-xl lg:max-w-none">
             <!-- Main mockup container with perspective -->
             <div class="relative group/mockup" style="perspective: 2000px;">
@@ -89,6 +99,7 @@ import { CometCard } from "../ui/CometCard";
 
 
         </div>
+        </ScrollParallax>
       </PageLoad>
     </div>
   </div>

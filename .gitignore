@@ -29,3 +29,5 @@ yarn-error.log*
 *.png
 !public/*.png
 !src/assets/*.png
+
+.opencode

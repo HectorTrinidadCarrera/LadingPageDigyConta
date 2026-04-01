@@ -62,7 +62,7 @@ export const HoverEffect = ({
                     <Card>
                         <div className="flex flex-col h-full">
                             {item.badge && (
-                                <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-30">
+                                <div className="absolute -top-14 left-1/2 -translate-x-1/2 z-30">
                                     <span className="inline-flex items-center px-6 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.5)]">
                                         {item.badge}
                                     </span>
@@ -144,7 +144,7 @@ export const Card = ({
     return (
         <div
             className={cn(
-                "rounded-[2.5rem] h-full w-full p-10 overflow-hidden bg-white dark:bg-[#0B1026] border border-slate-200 dark:border-white/[0.08] relative z-20 transition-all duration-300",
+                "rounded-[2.5rem] h-full w-full p-10 bg-white dark:bg-[#0B1026] border border-slate-200 dark:border-white/[0.08] relative z-20 transition-all duration-300",
                 className
             )}
         >

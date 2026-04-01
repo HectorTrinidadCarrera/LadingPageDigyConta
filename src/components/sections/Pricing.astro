@@ -36,8 +36,8 @@ import { StaggerContainer, StaggerItem } from "../motion/Stagger";
     <div class="max-w-7xl mx-auto">
       <HoverEffect
         client:visible
-        className="grid-cols-1 md:grid-cols-3 gap-8"
-        items={pricingData.plans.map((p) => ({
+        className="grid-cols-1 md:grid-cols-2 gap-8 justify-center"
+        items={pricingData.plans.filter(p => p.name !== "PLAN FREE").map((p) => ({
           title: p.name,
           badge: p.badge,
           price: p.price,
