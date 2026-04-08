@@ -7,8 +7,8 @@ interface WhatsAppFloatProps {
 }
 
 export default function WhatsAppFloat({ 
-  phoneNumber = "5215512345678", // Número de ejemplo, cámbialo por el real
-  message = "Hola, me interesa conocer más sobre ContabiCloud"
+  phoneNumber = "525587894849", // Numero
+  message = "Hola, me interesa conocer más sobre DigyConta"
 }: WhatsAppFloatProps) {
   const [isHovered, setIsHovered] = useState(false);
 
